@@ -1,0 +1,454 @@
+/* Blue Serenade — official site shared stylesheet
+   Palette mirrors the in-app theme: deep-sea blue + moonlight silver,
+   with champagne gold reserved for the rarest accents. */
+
+:root {
+  --abyss: #05070d;
+  --midnight: #0a0f1e;
+  --navy-panel: #131a2e;
+  --navy-panel-raised: #1b2440;
+  --moonlight: #cbd6e8;
+  --moonlight-bright: #eaf1fb;
+  --moonlight-dim: #8993ad;
+  --champagne: #d1b588;
+  --champagne-soft: #e6d7b8;
+  --rarity-r: #49c878;
+  --rarity-sr: #438eff;
+  --rarity-ssr: #a66bfa;
+  --rarity-ur: #e8c178;
+  --border-soft: rgba(203, 214, 232, 0.14);
+  --max-width: 1080px;
+  --radius: 16px;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at top, var(--midnight) 0%, var(--abyss) 65%);
+  color: var(--moonlight);
+  font-family: -apple-system, "PingFang TC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Soft decorative starfield, CSS-only, no image assets */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 0, transparent 60%),
+    radial-gradient(1px 1px at 28% 6%, #ffffff 0, transparent 60%),
+    radial-gradient(1.5px 1.5px at 42% 32%, #ffffff 0, transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, #ffffff 0, transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 28%, #ffffff 0, transparent 60%),
+    radial-gradient(1px 1px at 88% 8%, #ffffff 0, transparent 60%),
+    radial-gradient(1.5px 1.5px at 8% 48%, #ffffff 0, transparent 60%),
+    radial-gradient(1px 1px at 95% 52%, #ffffff 0, transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 62%, #ffffff 0, transparent 60%),
+    radial-gradient(1px 1px at 33% 72%, #ffffff 0, transparent 60%);
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+
+a {
+  color: var(--moonlight-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ---------- Layout shells ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(5, 7, 13, 0.72);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--moonlight-bright);
+  font-weight: 600;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--moonlight);
+  font-size: 0.95rem;
+}
+
+.nav-links a.active {
+  color: var(--champagne-soft);
+}
+
+.lang-toggle {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--moonlight-bright);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.lang-toggle:hover {
+  border-color: var(--champagne);
+  color: var(--champagne-soft);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  color: var(--moonlight-bright);
+  padding: 6px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  text-align: center;
+  padding: 64px 0 32px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  margin: 0 0 14px;
+  color: var(--moonlight-bright);
+  letter-spacing: 0.03em;
+}
+
+.hero .tagline {
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: var(--moonlight-dim);
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-soft);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--champagne-soft) 100%);
+  color: var(--abyss);
+  font-weight: 600;
+  border: none;
+}
+
+.btn-primary[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+}
+
+.btn-ghost {
+  color: var(--moonlight-bright);
+}
+
+/* ---------- Sections ---------- */
+
+section {
+  margin: 72px 0;
+}
+
+section h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--moonlight-bright);
+  margin-bottom: 8px;
+}
+
+.section-intro {
+  color: var(--moonlight-dim);
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--moonlight-dim);
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  background: linear-gradient(160deg, var(--navy-panel-raised) 0%, var(--navy-panel) 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  color: var(--moonlight-bright);
+  font-size: 1.1rem;
+}
+
+.card .family {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--champagne-soft);
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--moonlight-dim);
+  font-size: 0.92rem;
+}
+
+.card.teaser {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--moonlight-dim);
+  font-style: italic;
+  border-style: dashed;
+}
+
+.locations {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 20px;
+}
+
+.locations div {
+  padding: 14px 16px;
+  border-left: 2px solid var(--champagne);
+  background: rgba(203, 214, 232, 0.04);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9rem;
+  color: var(--moonlight);
+}
+
+.locations strong {
+  display: block;
+  color: var(--moonlight-bright);
+  margin-bottom: 2px;
+}
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.92rem;
+}
+
+.rate-table th,
+.rate-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.rate-table th {
+  color: var(--moonlight-bright);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-ur {
+  background: rgba(232, 193, 120, 0.15);
+  color: var(--rarity-ur);
+}
+
+.badge-ssr {
+  background: rgba(166, 107, 250, 0.15);
+  color: var(--rarity-ssr);
+}
+
+.badge-sr {
+  background: rgba(67, 142, 255, 0.15);
+  color: var(--rarity-sr);
+}
+
+/* ---------- Legal document pages ---------- */
+
+.legal h1 {
+  color: var(--moonlight-bright);
+  margin-bottom: 4px;
+}
+
+.legal .updated {
+  color: var(--moonlight-dim);
+  font-size: 0.9rem;
+  margin-bottom: 36px;
+}
+
+.legal section {
+  margin: 0 0 30px;
+}
+
+.legal h2 {
+  font-size: 1.2rem;
+  color: var(--champagne-soft);
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.legal p,
+.legal li {
+  color: var(--moonlight);
+  font-size: 0.96rem;
+}
+
+.legal ul {
+  padding-left: 1.2em;
+}
+
+.placeholder {
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--moonlight-dim);
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer a {
+  color: var(--moonlight-dim);
+  margin: 0 8px;
+}
+
+.site-footer .fine-print {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+/* ---------- Language toggling ---------- */
+
+[data-lang="zh"] [lang="en"] {
+  display: none;
+}
+
+[data-lang="en"] [lang="zh"] {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--midnight);
+    border-bottom: 1px solid var(--border-soft);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 14px;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav {
+    position: relative;
+  }
+}
