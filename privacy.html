@@ -24,6 +24,7 @@
         <a href="index.html" lang="zh">首頁</a><a href="index.html" lang="en">Home</a>
         <a href="privacy.html" lang="zh" class="active">隱私權政策</a><a href="privacy.html" lang="en" class="active">Privacy</a>
         <a href="terms.html" lang="zh">服務條款</a><a href="terms.html" lang="en">Terms</a>
+        <a href="odds.html" lang="zh">機率揭露</a><a href="odds.html" lang="en">Odds</a>
         <a href="support.html" lang="zh">支援</a><a href="support.html" lang="en">Support</a>
         <button class="lang-toggle" data-lang-toggle type="button">EN</button>
       </div>
@@ -34,58 +35,75 @@
 
     <div lang="zh">
       <h1>隱私權政策</h1>
-      <p class="updated">最後更新日期：2026-11-12</p>
+      <p class="updated">最後更新日期：2026-12-03</p>
 
       <section>
         <h2>1. 適用範圍</h2>
-        <p>Blue Serenade（以下稱「本服務」）由其獨立個人開發者（未設立公司，以下稱「我們」）提供，為一款可於 iOS 裝置上遊玩的行動遊戲。本政策說明我們在您使用本服務時如何收集、使用、儲存及保護您的資料。繼續使用本服務即表示您同意本政策之內容。</p>
+        <p>Blue Serenade（以下稱「本服務」）是一款於 iOS 裝置上遊玩的行動遊戲，由 獨立個人開發者 / the independent individual developer（獨立個人開發者營運，未設立公司；以下稱「我們」）提供。本政策說明您使用本服務時，我們以及代我們處理資料的服務商如何收集、使用、儲存及刪除您的資料。</p>
       </section>
 
       <section>
         <h2>2. 我們收集的資料</h2>
-        <ul>
-          <li><strong>裝置識別資料：</strong>首次啟動時，裝置會產生一組隨機存取權杖；我們僅於伺服器保存該權杖經雜湊處理後的值，不會保存原始權杖內容。</li>
-          <li><strong>第三方登入資料（選用）：</strong>若您選擇使用「透過 Apple 登入」或「Google 登入」將裝置與帳號綁定，我們僅會取得並保存該服務商對您身分驗證後提供的唯一識別碼，用於辨識您在不同裝置間為同一玩家；我們不會取用或儲存您的 Email（包括 Apple「隱藏我的電子郵件」中繼位址）、顯示名稱、頭像，或任何存取 / 刷新權杖。</li>
-          <li><strong>購買紀錄：</strong>當您透過 App Store 購買遊戲內虛擬貨幣（鑽石）時，我們會保存 Apple 提供之交易編號、商品編號、取得的鑽石數量、購買環境（正式 / 測試）、購買時間，以及交易狀態（已授予 / 已退款 / 已撤銷），用於核對與發放購買內容。</li>
-          <li><strong>遊戲進度資料：</strong>您的鑽石餘額、召喚保底次數、已擁有角色與造型、召喚歷史紀錄等遊玩進度，儲存於我們的伺服器，以支援跨裝置同步與復原。</li>
-          <li><strong>連線資訊：</strong>本服務透過 Cloudflare 提供之網路服務運作；您的連線在到達我們伺服器前，會經過 Cloudflare 邊緣節點處理，該節點會依其自身網路運作需要接觸您的連線 IP 位址，但我們自身的系統不會另行記錄或儲存您的 IP 位址。</li>
-          <li>我們目前未整合任何第三方分析、廣告或行為追蹤 SDK（例如 Firebase Analytics 或廣告聯播網），亦不會將您的資料用於廣告投放。</li>
-        </ul>
+        <h3>2.1 帳號識別碼</h3>
+        <p>開始遊戲時，您可選擇「使用 Apple 繼續」、「使用 Google 繼續」或「以訪客身分體驗」。三種方式都透過 Google Firebase Authentication 登入，並產生一組 Firebase 使用者識別碼（UID）；我們的遊戲伺服器以此識別碼辨識您的遊戲帳號。App 內「設定 → 帳號設定」顯示的「玩家 ID」即為此識別碼。較早期的版本可能改用裝置產生的隨機存取權杖，伺服器僅保存該權杖的雜湊值。</p>
+        <h3>2.2 Apple / Google 登入資料（選用）</h3>
+        <p>若您選擇以 Apple 或 Google 登入或連結帳號，登入由 Apple／Google 與 Google Firebase Authentication 處理。使用 Apple 登入時，App 會請求 Apple 提供電子郵件地址（您可選擇 Apple「隱藏我的電子郵件」，此時為 Apple 的轉寄地址）；使用 Google 登入時，Google 可能依其設定提供您的帳號電子郵件與基本個人檔案資訊。登入服務商提供給 Firebase 的資訊，可能由 Firebase Authentication 依其服務保存於本服務的 Firebase 專案中；刪除帳號時，App 會嘗試刪除該 Firebase 使用者。<strong>我們的遊戲伺服器不保存</strong>您的電子郵件、顯示名稱、頭像，也不保存任何登入服務商的存取或刷新權杖；伺服器只保存 Firebase 使用者識別碼與您遊戲帳號的對應（較早期版本則保存登入服務商提供的帳號識別碼）。</p>
+        <h3>2.3 購買紀錄</h3>
+        <p>透過 App Store 購買「璀璨星鑽」時，我們保存 Apple 提供的交易編號與原始交易編號、商品編號、發放的璀璨星鑽數量、購買環境（正式／測試）、購買時間及交易狀態（已發放／已退款／已撤銷）；由伺服器為您的帳號產生、用於將購買對應到帳號的隨機購買憑證（UUID）；以及 Apple 退款／撤銷通知的處理紀錄。若伺服器收到一筆經 Apple 驗證、但無法確認屬於哪個帳號的購買，會保存一筆待核對紀錄（包含提交該筆交易之帳號的內部代碼；視伺服器版本，可能另含 Apple 簽署的交易資料），不會自動入帳。我們不會收到也不保存您的付款卡資料；付款由 Apple 處理。</p>
+        <h3>2.4 遊戲資料</h3>
+        <p>星鑽與璀璨星鑽餘額及異動紀錄、召喚保底計數、召喚紀錄、已擁有的角色與造型、碎片、遠征／戰鬥進度、每日與里程碑獎勵領取紀錄，以及（若該功能已開放）雲端存檔備份，儲存於我們的伺服器，以支援跨裝置同步與復原。App 也會在您的裝置上保存遊戲資料與登入狀態。</p>
+        <h3>2.5 連線與技術資訊</h3>
+        <p>我們的伺服器在 Cloudflare 上運作。您的連線會經過 Cloudflare 網路，Cloudflare 因此會處理您的 IP 位址。我們的伺服器程式只在記憶體中短暫使用 IP 位址做流量限制（防止濫用），不會將 IP 位址寫入遊戲資料庫。我們的伺服器程式自行寫入的運作紀錄只包含錯誤類別與錯誤類型名稱（以及設定錯誤時的設定欄位名稱），不包含 IP 位址、登入權杖、交易資料或您的遊戲內容。此外，我們的伺服器設定啟用了 Cloudflare Workers 的運作紀錄（observability）功能，Cloudflare 平台記錄的請求紀錄可能包含技術資訊（例如時間、請求路徑及 IP 位址）。這類紀錄的實際內容設定與保存期間：由 Cloudflare 依方案保存，最長 7 天（免費方案 3 天）。Google（Firebase Authentication）與 Apple 在提供其服務時，亦可能依其各自的政策處理您的 IP 位址與裝置資訊。</p>
+        <h3>2.6 廣告、追蹤與分析</h3>
+        <p>目前版本不顯示廣告、不要求「App 追蹤透明度」（ATT）授權，也不使用 Firebase Analytics 或其他分析、行為追蹤服務，不將您的資料用於廣告。App 程式中含有 Google 行動廣告軟體元件以備日後使用；目前版本的程式不會初始化該元件，也不會要求載入廣告。若日後啟用廣告，我們會先更新本政策，並依法取得必要的同意。</p>
+        <h3>2.7 我們不收集的資料</h3>
+        <p>App 不會要求存取您的位置、通訊錄、照片、相機或麥克風。</p>
       </section>
 
       <section>
         <h2>3. 我們如何使用您的資料</h2>
-        <p>我們使用上述資料以：維持您的帳號與遊戲進度；在您更換裝置或重新安裝時復原收藏與貨幣；處理與核對您的購買；偵測並防止重複請求、濫用保底機制或其他不當行為；回應您的支援請求。</p>
+        <p>我們使用上述資料以：辨識您的帳號並保存遊戲進度；在您更換裝置或重新安裝時復原收藏與貨幣；驗證、發放、核對及處理購買與 Apple 退款；偵測並防止重複請求、濫用保底機制或其他不當行為；回應您的支援請求。</p>
       </section>
 
       <section>
-        <h2>4. 資料儲存方式</h2>
-        <p>您的帳號與遊戲資料儲存於 Cloudflare Worker 與 D1 資料庫架構中。存取權杖僅以雜湊形式儲存；我們不會儲存第三方登入服務商核發之存取權杖或刷新權杖。</p>
+        <h2>4. 資料儲存與代為處理的服務商</h2>
+        <ul>
+          <li><strong>Cloudflare</strong>：伺服器運算（Cloudflare Workers）、遊戲資料庫（Cloudflare D1）及網路傳輸。</li>
+          <li><strong>Google</strong>：Google Firebase Authentication（帳號登入與身分識別）、Google 登入。</li>
+          <li><strong>Apple</strong>：Sign in with Apple、App Store／StoreKit 購買處理與退款通知。</li>
+        </ul>
+        <p>這些服務商可能在您所在國家／地區以外的伺服器處理資料，其資料處理亦受各自的隱私權政策規範。</p>
       </section>
 
       <section>
-        <h2>5. 資料保留</h2>
-        <p>於您的帳號有效期間，我們會保留您的遊戲進度、購買紀錄及登入識別碼。若您申請刪除帳號，我們會刪除您的鑽石餘額、召喚保底、角色 / 造型持有紀錄、召喚歷史，以及裝置與第三方登入的綁定識別碼。惟涉及金流稽核之去識別化交易紀錄（例如交易編號、商品編號、金額、狀態）將基於財務稽核、法令遵循及因應 Apple 退款 / 爭議處理需要而繼續保留；此類紀錄不含您的姓名、Email 或第三方登入識別碼。我們目前尚未訂定前述稽核紀錄之固定保留期限。</p>
+        <h2>5. 資料保留與刪除範圍</h2>
+        <p>帳號存續期間，我們保留上述資料。當您刪除帳號（見第 6 條）：</p>
+        <ul>
+          <li><strong>會刪除：</strong>星鑽與璀璨星鑽餘額、召喚保底計數、角色／造型／碎片持有紀錄、召喚紀錄與召喚請求紀錄、雲端存檔備份、遠征／戰鬥進度、每日與里程碑獎勵領取紀錄、裝置權杖與登入連結（包含 Firebase 使用者識別碼與遊戲帳號的對應），並在正式版中接著刪除您的 Firebase Authentication 使用者（連同 Firebase 保存的 Apple／Google 帳號資訊）。</li>
+          <li><strong>會保留：</strong>與購買、財務稽核及 Apple 退款／爭議處理有關的紀錄，包括交易紀錄、鑽石（貨幣）異動帳本、獎勵發放帳本、Apple 通知處理紀錄、待處理退款紀錄、購買憑證（UUID），暫存供人工核對的購買資料，以及極早期版本留下的舊格式紀錄（若有）。這些紀錄以內部帳號代碼為索引，不含您的姓名或電子郵件；帳號刪除後，該代碼與您的 Firebase 或登入識別碼之間的對應即被刪除。</li>
+          <li><strong>例外：</strong>若您曾領取「舊版玩家補償」，為防止重複領取而保存的紀錄含有登入識別碼（Firebase 使用者識別碼或登入服務商的帳號識別碼），不會隨帳號刪除而移除。</li>
+          <li><strong>保留期間：</strong>上述「會保留」的<strong>交易與必要稽核紀錄</strong>（交易紀錄、鑽石與獎勵帳本、Apple 通知處理紀錄、待處理退款紀錄、購買憑證、待核對購買資料）原則上保存 5 年；若法定義務或必要的爭議處理需求要求，保存期間可能延長或縮短。<strong>這個期限只適用於這類交易與稽核紀錄，不適用於一般帳號與遊戲資料</strong>：後者在帳號存續期間保留，帳號刪除時依上列「會刪除」項目刪除。目前系統<strong>沒有</strong>自動刪除到期紀錄的機制；到期紀錄的清理尚未自動化，上述保存期間是我們的保存原則，不代表系統會在期滿時自動刪除。</li>
+        </ul>
       </section>
 
       <section>
         <h2>6. 帳號與資料刪除</h2>
-        <p>您可於 App 內「設定 → 帳號」頁面點選「刪除帳號」直接提出刪除請求，此操作無法復原。您也可以透過下方聯絡方式與我們聯繫以協助處理。刪除範圍與保留例外，請見第 5 條。</p>
+        <p>您可以在 App 內「設定 → 帳號設定 → 帳號管理 → 刪除帳號」直接刪除帳號，此操作無法復原。完整步驟、需要重新登入的情形，以及刪除未完全完成時會看到的訊息，請見<a href="account-deletion.html">刪除帳號</a>頁。無法使用 App 時，也可以依該頁說明與我們聯絡。</p>
       </section>
 
       <section>
         <h2>7. 兒童隱私</h2>
-        <p>本服務之 App Store 年齡分級尚未正式公告；待分級確定後，我們將更新本頁內容以反映實際分級。我們不會刻意另行收集兒童之個人識別資料；若您認為兒童之資料被不當收集，請透過下方聯絡方式通知我們以便處理。</p>
+        <p>本服務的 App Store 年齡分級：尚未正式確定，確定後我們將更新本頁。本服務包含以虛擬貨幣進行的隨機召喚（Loot Box）。本服務不會另外要求年齡或其他兒童相關資料；若您認為兒童的資料被不當收集，請依第 12 條與我們聯絡。</p>
       </section>
 
       <section>
         <h2>8. 第三方服務</h2>
-        <p>本服務整合以下第三方服務，其各自之資料處理受其本身隱私權政策規範：Apple（Sign in with Apple、App Store / StoreKit 購買處理）；Google（Google Sign-In）；Cloudflare（Worker 運算與 D1 資料庫代管）。</p>
+        <p>本服務使用的第三方服務列於第 4 條：Apple（Sign in with Apple、App Store／StoreKit）、Google（Google 登入、Google Firebase Authentication）、Cloudflare（Workers、D1）。</p>
       </section>
 
       <section>
         <h2>9. 您的權利</h2>
-        <p>您可要求查詢、更正或刪除我們持有之您的資料，請透過下方聯絡方式提出請求，我們將依本政策第 5 條所述範圍處理。</p>
+        <p>您可以在 App 內刪除帳號，或與我們聯絡，要求查詢、更正或刪除我們持有的您的資料。目前沒有自動化的資料匯出功能；請求由我們人工處理，處理時我們會請您提供 App 內的「玩家 ID」以確認帳號，我們的首次回覆目標為 3 個工作天內（此為回覆目標，不代表處理完成的時間）。我們依第 5 條說明的範圍處理，且不影響您依所在地強制性法律享有的權利。</p>
       </section>
 
       <section>
@@ -100,64 +118,81 @@
 
       <section>
         <h2>12. 聯絡我們</h2>
-        <p>如有任何隱私相關問題，請聯絡：<a href="mailto:blueserenade.studio@gmail.com">blueserenade.studio@gmail.com</a></p>
+        <p>如有任何隱私相關問題，請聯絡：<a href="mailto:blueserenade.studio@gmail.com">blueserenade.studio@gmail.com</a>。請勿在信中提供任何密碼或完整付款卡號。</p>
       </section>
     </div>
 
     <div lang="en">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 2026-11-12</p>
+      <p class="updated">Last updated: 2026-12-03</p>
 
       <section>
         <h2>1. Scope</h2>
-        <p>Blue Serenade (the "Service") is provided by the independent individual developer behind it (no company has been incorporated; "we", "us"), a mobile game available on iOS devices. This policy explains how we collect, use, store, and protect your data when you use the Service. By continuing to use the Service, you agree to this policy.</p>
+        <p>Blue Serenade (the "Service") is a mobile game for iOS devices provided by 獨立個人開發者 / the independent individual developer (operated by an independent individual developer; no company has been incorporated; "we", "us"). This policy explains how we, and the service providers that process data for us, collect, use, store and delete your data when you use the Service.</p>
       </section>
 
       <section>
         <h2>2. Data We Collect</h2>
-        <ul>
-          <li><strong>Device identity:</strong> On first launch, your device generates a random access token. We store only a hashed value of that token on our servers, never the raw token itself.</li>
-          <li><strong>Third-party sign-in data (optional):</strong> If you choose to link your device with Sign in with Apple or Google Sign-In, we store only the stable, verified identifier that provider issues after authenticating you, used solely to recognize you as the same player across devices. We do not collect or store your email (including Apple's "Hide My Email" relay address), display name, profile photo, or any access/refresh tokens.</li>
-          <li><strong>Purchase records:</strong> When you purchase in-game virtual currency (Diamonds) through the App Store, we store the Apple-provided transaction ID, product ID, number of Diamonds granted, purchase environment (production/sandbox), purchase timestamp, and transaction status (granted/refunded/revoked), used to reconcile and deliver your purchase.</li>
-          <li><strong>Game progress data:</strong> Your Diamond balance, summon pity counters, owned characters and Echo Forms, and summon history are stored on our servers to support cross-device sync and recovery.</li>
-          <li><strong>Connection information:</strong> The Service runs on Cloudflare's network. Your connection passes through Cloudflare's edge nodes before reaching our servers, which necessarily handle your connecting IP address as part of normal network operation; our own systems do not separately log or store your IP address.</li>
-          <li>We do not currently integrate any third-party analytics, advertising, or behavioral tracking SDKs (e.g. Firebase Analytics or ad networks), and we do not use your data for advertising.</li>
-        </ul>
+        <h3>2.1 Account identifier</h3>
+        <p>When you start, you choose Continue with Apple, Continue with Google, or play as a guest. All three sign you in through Google Firebase Authentication, which creates a Firebase user ID (UID); our game server identifies your game account by that ID. The "Player ID" shown in the app under Settings → Account Settings is this ID. Some earlier versions instead used a random token generated on the device, of which our server stores only a hash.</p>
+        <h3>2.2 Apple / Google sign-in data (optional)</h3>
+        <p>If you sign in with or link Apple or Google, sign-in is handled by Apple / Google and Google Firebase Authentication. With Sign in with Apple, the app asks Apple for your email address (you can choose Apple's "Hide My Email", in which case it is Apple's relay address); with Google Sign-In, Google may provide your account email and basic profile information, depending on its settings. Information the sign-in provider shares with Firebase may be kept by Firebase Authentication in the Service's Firebase project under its service terms; when you delete your account, the app attempts to delete that Firebase user. <strong>Our game servers do not store</strong> your email, display name or photo, nor any access or refresh token of a sign-in provider; they store only the link between your Firebase user ID and your game account (older versions stored the account identifier issued by the sign-in provider).</p>
+        <h3>2.3 Purchase records</h3>
+        <p>When you buy Radiant Star Diamonds through the App Store, we store Apple's transaction ID and original transaction ID, the product ID, the number of Radiant Star Diamonds granted, the environment (production/sandbox), the purchase time and the status (granted/refunded/revoked); a random purchase token (UUID) our server issues to your account to attribute purchases to it; and the processing record of Apple's refund/revocation notifications. If our server receives a purchase verified by Apple that cannot be attributed to an account, it keeps a held record (including the internal code of the account that submitted it and, depending on the server version, Apple's signed transaction data); it is never credited automatically. We do not receive or store your payment card details; payment is handled by Apple.</p>
+        <h3>2.4 Game data</h3>
+        <p>Star Diamond and Radiant Star Diamond balances and their ledger, summon pity counters, summon history, owned characters and Echo Forms, shards, expedition/battle progress, daily and milestone reward claims and, where that feature is available, cloud save backups are stored on our servers to support cross-device sync and recovery. The app also keeps game data and your sign-in session on your device.</p>
+        <h3>2.5 Connection and technical information</h3>
+        <p>Our server runs on Cloudflare. Your connection passes through Cloudflare's network, so Cloudflare processes your IP address. Our server code uses the IP address only briefly, in memory, for rate limiting (abuse prevention) and does not write it to the game database. The log lines our server code writes itself contain only an error category and the error's type name (and, for a configuration error, the name of the setting), never an IP address, sign-in token, transaction data or your game content. In addition, our server configuration enables Cloudflare Workers' operations logging (observability), and the request logs recorded by Cloudflare's platform may contain technical request information (such as time, request path and IP address). The actual content settings and retention period of those logs: retained by Cloudflare for at most 7 days (3 days on the free plan). Google (Firebase Authentication) and Apple may also process your IP address and device information under their own policies when providing their services.</p>
+        <h3>2.6 Ads, tracking and analytics</h3>
+        <p>This version shows no ads, does not ask for App Tracking Transparency (ATT) permission, and does not use Firebase Analytics or any other analytics or behavioural-tracking service; we do not use your data for advertising. The app contains Google's mobile-ads software component for possible future use; this version's code does not initialize it and does not request ads. If ads are enabled later, we will first update this policy and obtain any consent the law requires.</p>
+        <h3>2.7 What we do not collect</h3>
+        <p>The app does not ask for access to your location, contacts, photos, camera or microphone.</p>
       </section>
 
       <section>
         <h2>3. How We Use Your Data</h2>
-        <p>We use the data above to: maintain your account and game progress; recover your collection and currency when you switch devices or reinstall; process and reconcile purchases; detect and prevent duplicate requests, pity-mechanic abuse, or other misuse; and respond to your support requests.</p>
+        <p>We use the data above to: identify your account and keep your game progress; recover your collection and currency when you switch devices or reinstall; verify, deliver, reconcile and handle purchases and Apple refunds; detect and prevent duplicate requests, pity-mechanic abuse or other misuse; and respond to your support requests.</p>
       </section>
 
       <section>
-        <h2>4. How Data Is Stored</h2>
-        <p>Your account and game data are stored using a Cloudflare Worker and D1 database architecture. Access tokens are stored only in hashed form; we do not store access or refresh tokens issued by third-party sign-in providers.</p>
+        <h2>4. Storage and Service Providers</h2>
+        <ul>
+          <li><strong>Cloudflare</strong>: server compute (Cloudflare Workers), the game database (Cloudflare D1) and network transport.</li>
+          <li><strong>Google</strong>: Google Firebase Authentication (sign-in and account identity) and Google Sign-In.</li>
+          <li><strong>Apple</strong>: Sign in with Apple, App Store/StoreKit purchase processing and refund notifications.</li>
+        </ul>
+        <p>These providers may process data on servers outside your country or region, and their processing is also governed by their own privacy policies.</p>
       </section>
 
       <section>
-        <h2>5. Data Retention</h2>
-        <p>While your account is active, we retain your game progress, purchase records, and sign-in identifiers. If you request account deletion, we delete your Diamond balance, summon pity counters, character/Echo Form ownership records, summon history, and your device and third-party sign-in links. However, de-identified transaction records relevant to financial auditing (e.g. transaction ID, product ID, amount, status) are retained to meet financial audit and legal compliance needs and to handle Apple refund/dispute processes; these records do not contain your name, email, or third-party sign-in identifier. We have not yet defined a fixed retention period for these audit records.</p>
+        <h2>5. Data Retention and Deletion Scope</h2>
+        <p>While your account exists we keep the data above. When you delete your account (Section 6):</p>
+        <ul>
+          <li><strong>Deleted:</strong> Star Diamond and Radiant Star Diamond balances, pity counters, character/Echo Form/shard ownership, summon history and summon request records, cloud save backups, expedition/battle progress, daily and milestone reward claims, device tokens and sign-in links (including the link between your Firebase user ID and your game account); in the production app, your Firebase Authentication user (with the Apple/Google account information Firebase holds) is deleted next.</li>
+          <li><strong>Retained:</strong> records relating to purchases, financial audit and Apple refund/dispute handling: transaction records, the currency (diamond) ledger, the reward ledger, Apple notification processing records, pending-refund records, purchase tokens (UUID), purchase data held for manual review, and, if any, records in older formats left by very early versions. They are indexed by an internal account code and contain no name or email; once the account is deleted, the link between that code and your Firebase or sign-in identifier is deleted.</li>
+          <li><strong>Exception:</strong> if you ever claimed the legacy-player compensation, the record kept to prevent a second claim contains a sign-in identifier (Firebase user ID or the sign-in provider's account identifier) and is not removed when the account is deleted.</li>
+          <li><strong>Retention period:</strong> the <strong>transaction and necessary audit records</strong> listed above as retained (transaction records, diamond and reward ledgers, Apple notification records, pending-refund records, purchase tokens, purchase data held for manual review) are, in principle, kept for 5 years; the period may be extended or shortened where a legal obligation or the need to handle a dispute requires it. <strong>This period applies only to those transaction and audit records, not to ordinary account and game data</strong>: the latter is kept while the account exists and is deleted when you delete the account, as listed under &quot;will be deleted&quot; above. There is currently <strong>no</strong> automated mechanism that deletes expired records; clean-up of expired records is not yet automated, and the period above is our retention principle, not a promise that the system deletes records automatically when it ends.</li>
+        </ul>
       </section>
 
       <section>
-        <h2>6. Account & Data Deletion</h2>
-        <p>You can request account deletion directly by selecting "Delete Account" under Settings → Account in the app; this action cannot be undone. You may also contact us using the details below for assistance. See Section 5 for the scope of deletion and retained exceptions.</p>
+        <h2>6. Account &amp; Data Deletion</h2>
+        <p>You can delete your account in the app under Settings → Account Settings → Account Management → Delete Account; this cannot be undone. The full steps, when you will be asked to sign in again, and the messages you see if deletion is not fully completed are on the <a href="account-deletion.html">Delete Account</a> page. If you cannot use the app, you can also contact us as described there.</p>
       </section>
 
       <section>
         <h2>7. Children's Privacy</h2>
-        <p>The Service's App Store age rating has not yet been officially assigned; once it is finalized, we will update this page to reflect the actual rating. We do not knowingly collect additional personal data from children beyond what is described above. If you believe a child's data has been collected inappropriately, please notify us using the contact details below.</p>
+        <p>The Service's App Store age rating: not yet finalized; we will update this page once it is. The Service includes randomized summons paid with virtual currency (loot box mechanics). The Service does not ask for age or any other child-specific data; if you believe a child's data has been collected inappropriately, please contact us as described in Section 12.</p>
       </section>
 
       <section>
         <h2>8. Third-Party Services</h2>
-        <p>The Service integrates the following third-party services, each governed by its own privacy policy: Apple (Sign in with Apple; App Store/StoreKit purchase processing); Google (Google Sign-In); Cloudflare (Worker compute and D1 database hosting).</p>
+        <p>The third-party services the Service uses are listed in Section 4: Apple (Sign in with Apple, App Store/StoreKit), Google (Google Sign-In, Google Firebase Authentication) and Cloudflare (Workers, D1).</p>
       </section>
 
       <section>
         <h2>9. Your Rights</h2>
-        <p>You may request access to, correction of, or deletion of the data we hold about you by contacting us using the details below; we will process such requests within the scope described in Section 5.</p>
+        <p>You can delete your account in the app, or contact us to request access to, correction of, or deletion of the data we hold about you. There is currently no automated data export; requests are handled manually. We will ask for the Player ID shown in the app to identify the account, and our target for a first reply is within 3 business days (a reply target, not a completion time). We act within the scope described in Section 5, without affecting any rights you have under mandatory local law.</p>
       </section>
 
       <section>
@@ -172,7 +207,7 @@
 
       <section>
         <h2>12. Contact Us</h2>
-        <p>For any privacy-related questions, please contact: <a href="mailto:blueserenade.studio@gmail.com">blueserenade.studio@gmail.com</a></p>
+        <p>For any privacy-related question, please contact: <a href="mailto:blueserenade.studio@gmail.com">blueserenade.studio@gmail.com</a>. Please never include a password or a full payment-card number in your message.</p>
       </section>
     </div>
 
@@ -182,7 +217,10 @@
     <div lang="zh">
       <a href="privacy.html">隱私權政策</a>·
       <a href="terms.html">服務條款</a>·
-      <a href="support.html">支援</a>
+      <a href="odds.html">機率揭露</a>·
+      <a href="support.html">支援</a>·
+      <a href="account-deletion.html">刪除帳號</a>·
+      <a href="purchase-support.html">購買問題</a>
       <div class="fine-print">
         © 2026 Blue Serenade（獨立個人開發者營運，未設立公司）。版權所有，保留一切權利。<br>
         Blue Serenade 為獨立開發之行動遊戲，非 Apple Inc. 或 Google LLC 之產品或服務。「Sign in with Apple」及 Apple 標誌為 Apple Inc. 之商標；Google Sign-In 為 Google LLC 之服務。
@@ -191,7 +229,10 @@
     <div lang="en">
       <a href="privacy.html">Privacy Policy</a>·
       <a href="terms.html">Terms of Service</a>·
-      <a href="support.html">Support</a>
+      <a href="odds.html">Odds</a>·
+      <a href="support.html">Support</a>·
+      <a href="account-deletion.html">Delete Account</a>·
+      <a href="purchase-support.html">Purchase Help</a>
       <div class="fine-print">
         © 2026 Blue Serenade (operated by an independent individual developer; no company has been incorporated). All rights reserved.<br>
         Blue Serenade is an independently developed mobile game and is not a product or service of Apple Inc. or Google LLC. "Sign in with Apple" and the Apple logo are trademarks of Apple Inc.; Google Sign-In is a service of Google LLC.
